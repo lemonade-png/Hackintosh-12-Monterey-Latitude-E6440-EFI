@@ -1,107 +1,70 @@
-💻 Hackintosh – Dell Latitude E6440
+# 💻 Hackintosh – Dell Latitude E6440
 
-This repository contains a working EFI configuration for running macOS on a Dell Latitude E6440.
+This repository contains a working **EFI configuration** for running macOS on the Dell Latitude E6440. The system has been tested and successfully boots **macOS Monterey**, **macOS Sonoma**, and **macOS Sequoia**.
 
-The system successfully boots macOS Monterey, macOS Sonoma, and macOS Sequoia.
+## 🖥️ Laptop Specifications
 
-🖥️ Laptop Specifications
+| Component | Specification |
+| :--- | :--- |
+| **Model** | Dell Latitude E6440 |
+| **CPU** | Intel Core i5-4300M |
+| **GPU** | Intel HD Graphics 4000 (iGPU) |
+| **RAM** | 8 GB |
+| **Bootloader** | OpenCore |
 
-Model: Dell Latitude E6440
+## 🍎 macOS Compatibility
 
-CPU: Intel Core i5-4300M
+The following macOS versions boot successfully with this configuration:
 
-GPU: Intel HD Graphics 4000 (iGPU)
+* ✅ **macOS Monterey**
+* ✅ **macOS Sonoma**
+* ✅ **macOS Sequoia**
 
-RAM: 8 GB
+> [!NOTE]
+> **SMBIOS Settings:** This configuration uses **`MacPro 7,1`** to ensure support for macOS Sonoma and macOS Sequoia.
 
-Bootloader: OpenCore
+## 📁 Repository Contents
 
-🍎 macOS Compatibility
+This repository includes the complete EFI folder structure required to boot the system:
+* **OpenCore configuration** (`config.plist`)
+* **ACPI Patches** (SSDTs)
+* **Essential Kexts** and Drivers
 
-The following macOS versions boot successfully:
+## ✅ System Status
 
-✅ macOS Monterey
+### What Works
+* **Graphics:** Intel HD 4000 acceleration (Full CI/QE)
+* **Input:** Keyboard
+* **Connectivity:** USB Ports, Wi-Fi (Hardware dependent)
+* **Power:** Battery status, Sleep/Wake functionality
+* **Multimedia:** Audio
 
-✅ macOS Sonoma
+### ⚠️ Known Issues / Quirks
+* **Trackpad:** Functional but behavior is imperfect.
+    * *Detail:* Gestures and smoothness are inconsistent. While usable, it requires further tuning for a native feel.
 
-✅ macOS Sequoia
+## 🛠️ Installation Guide
 
-SMBIOS
+> [!WARNING]
+> **Backup Required:** Always back up your existing EFI partition before making any changes.
 
-MacPro 7,1
+1.  **Create Installer:** Create a valid macOS installer USB (Monterey, Sonoma, or Sequoia).
+2.  **Mount EFI:** Mount the EFI partition of your USB drive.
+3.  **Copy EFI:** Replace the existing EFI folder on the USB with the one from this repository.
+4.  **Boot:** Boot the laptop using the USB via OpenCore.
+5.  **Install:** Proceed with the macOS installation.
+6.  **Post-Install:** Once booted into macOS, mount the internal drive's EFI partition and copy this EFI folder over to make the drive bootable without the USB.
 
-Used for Sonoma and Sequoia
+## ⚙️ BIOS Settings (Recommended)
 
-📁 Repository Contents
+Ensure your BIOS is configured with the following settings for stability:
 
-EFI folder configured for Dell Latitude E6440
+* **Secure Boot:** `Disabled`
+* **Fast Boot:** `Disabled`
+* **SATA Mode:** `AHCI`
+* **Boot Mode:** `UEFI`
 
-OpenCore configuration
+## ❗ Important Notes
 
-Required ACPI patches
-
-Essential kexts and drivers
-
-✅ What Works
-
-macOS boots successfully
-
-Intel HD 4000 graphics acceleration
-
-Keyboard
-
-Trackpad works (slightly wonky but usable)
-
-USB ports
-
-Wi-Fi (hardware dependent)
-
-Audio
-
-Sleep / wake
-
-Battery works correctly
-
-⚠️ Minor Quirks
-
-Trackpad behavior is not perfect
-
-Works, but gestures and smoothness are inconsistent
-
-Can be improved with further tuning
-
-🛠️ Installation Overview
-
-⚠️ Always back up your existing EFI before making changes.
-
-Create a macOS installer USB (Monterey / Sonoma / Sequoia)
-
-Mount the USB’s EFI partition
-
-Replace the existing EFI with the one from this repository
-
-Boot using OpenCore
-
-Install macOS
-
-After installation, copy the same EFI to the internal drive’s EFI partition
-
-⚙️ BIOS Settings (Recommended)
-
-Secure Boot: Disabled
-
-Fast Boot: Disabled
-
-SATA Mode: AHCI
-
-Boot Mode: UEFI
-
-❗ Notes
-
-This EFI is specifically for Dell Latitude E6440
-
-Hardware variations may require adjustments
-
-Hackintosh setups are never 100% identical across machines
-
-Use at your own risk.
+* **Hardware Variations:** This EFI is tuned specifically for the specifications listed above. Variations in hardware (e.g., different Wi-Fi cards or screen resolutions) may require configuration adjustments.
+* **Disclaimer:** Hackintosh setups are never 100% identical across machines. **Use at your own risk.**
